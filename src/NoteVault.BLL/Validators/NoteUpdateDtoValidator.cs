@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using NoteVault.BLL.Constants;
 using NoteVault.BLL.DTOs.Notes;
 using NoteVault.BLL.Interfaces;
 using NoteVault.BLL.Validators.Extensions;
@@ -8,18 +9,15 @@ namespace NoteVault.BLL.Validators
 {
     public class NoteUpdateDtoValidator : AbstractValidator<NoteUpdateDto>
     {
-        private const int MaxNameLength = 100;
-        private const int MaxDescriptionLength = 1000;
-
         public NoteUpdateDtoValidator(ITagRepository tagRepository, IUserContext userContext)
         {
             RuleFor(x => x.Name)
                 .NotEmpty()
-                .MaximumLength(MaxNameLength);
+                .MaximumLength(ValidationConstants.Note.MaxNameLength);
 
             RuleFor(x => x.Description)
                 .NotEmpty()
-                .MaximumLength(MaxDescriptionLength);
+                .MaximumLength(ValidationConstants.Note.MaxDescriptionLength);
 
             RuleFor(x => x.TagIds)
                 .MustHaveUniqueElements()
@@ -27,7 +25,7 @@ namespace NoteVault.BLL.Validators
 
             RuleForEach(x => x.TagIds)
                 .NotEmpty()
-                .WithErrorCode("EmptyTagId");
+                .WithErrorCode(ValidationErrorCodes.EmptyTagId);
         }
     }
 }

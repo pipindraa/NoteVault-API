@@ -1,4 +1,5 @@
 ﻿using FluentValidation;
+using NoteVault.BLL.Constants;
 using NoteVault.BLL.Interfaces;
 using NoteVault.DAL.Interfaces;
 
@@ -10,7 +11,7 @@ namespace NoteVault.BLL.Validators.Extensions
         {
             return ruleBuilder
                 .Must(collection => collection == null || collection.Distinct().Count() == collection.Count())
-                .WithErrorCode("DuplicateTagIds");
+                .WithErrorCode(ValidationErrorCodes.DuplicateTagIds);
         }
 
         public static IRuleBuilderOptions<T, IReadOnlyCollection<Guid>?> MustBelongToCurrentUser<T>(this IRuleBuilder<T, IReadOnlyCollection<Guid>?> ruleBuilder, ITagRepository tagRepository, IUserContext userContext)
@@ -32,7 +33,7 @@ namespace NoteVault.BLL.Validators.Extensions
                     var tags = await tagRepository.GetByIdsAsync(userId, distinctTagIds, cancellationToken);
                     return tags.Count == distinctTagIds.Count;
                 })
-                .WithErrorCode("TagNotFound");
+                .WithErrorCode(ValidationErrorCodes.TagNotFound);
         }
     }
 }
