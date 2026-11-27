@@ -21,6 +21,7 @@ namespace NoteVault_API.Controllers
             _authService = authService;
         }
 
+        [AllowAnonymous]
         [HttpPost(ApiRoutes.Auth.Register)]
         public async Task<ActionResult<UserRegisterResponseDto>> Register([FromBody] UserRegisterDto request, CancellationToken cancellationToken)
         {
@@ -28,6 +29,7 @@ namespace NoteVault_API.Controllers
             return result.ToActionResult();
         }
 
+        [AllowAnonymous]
         [HttpPost(ApiRoutes.Auth.Login)]
         public async Task<ActionResult<UserLoginResponseDto>> Login([FromBody] UserLoginDto request, CancellationToken cancellationToken)
         {
